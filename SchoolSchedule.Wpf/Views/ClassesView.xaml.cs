@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using SchoolSchedule.Wpf.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,14 +12,11 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace SchoolSchedule.Wpf
+namespace SchoolSchedule.Wpf.Views
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public partial class ClassesView : UserControl
     {
-        public MainWindow()
+        public ClassesView()
         {
             InitializeComponent();
         }

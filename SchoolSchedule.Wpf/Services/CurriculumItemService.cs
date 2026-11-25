@@ -1,0 +1,40 @@
+﻿using SchoolSchedule.Wpf.Models;
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Text;
+
+namespace SchoolSchedule.Wpf.Services
+{
+    public class CurriculumItemService
+    {
+        private readonly HttpClient _httpClient;
+        public CurriculumItemService (HttpClient httpClient)
+        {
+            _httpClient = httpClient;
+        }
+        public async Task<List<CurriculumItemDto>> GetAllCurriculumItemAsync()
+        {
+            var curriculumItems = await _httpClient.GetFromJsonAsync<List<CurriculumItemDto>>("api/curriculumItems");
+            return curriculumItems ?? new List<CurriculumItemDto>();
+        }
+        public async Task<CurriculumItemDto> GetCurriculumItemById(int id)
+        {
+            var curriculumItem = await _httpClient.GetFromJsonAsync<CurriculumItemDto>($"api/curriculumItem/{id}");
+            return curriculumItem ?? new CurriculumItemDto();
+        }
+        public async Task AddCurriculumItemAsync(CurriculumItemDto curriculumItem)
+        {
+            await _httpClient.PostAsJsonAsync("api/curriculumItem", curriculumItem);
+        }
+        public async Task DeleteCurriculumItemAsync(int id)
+        {
+            await _httpClient.DeleteAsync($"api/curriculumItem/{id}");
+        }
+        public async Task UpdateCurriculumItemAsync(CurriculumItemDto curriculumItem)
+        {
+            await _httpClient.PutAsJsonAsync("api/curriculumItem", curriculumItem);
+        }
+    }
+}
