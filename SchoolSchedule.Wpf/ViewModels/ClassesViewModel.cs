@@ -20,8 +20,6 @@ namespace SchoolSchedule.Wpf.ViewModels
             _classServices = classServices;
         }
         [ObservableProperty]
-        private ObservableObject? _currentViewModel;
-        [ObservableProperty]
         private ObservableCollection<ClassDto> _classes = new();
         [ObservableProperty]
         private ClassDto? _selectedClass;

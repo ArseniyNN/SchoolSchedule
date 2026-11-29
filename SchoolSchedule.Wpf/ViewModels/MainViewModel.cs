@@ -14,10 +14,14 @@ namespace SchoolSchedule.Wpf.ViewModels
     {
         private readonly IDialogService _dialogService;
         private readonly ClassServices _classServices;
-        public MainViewModel(IDialogService dialogService, ClassServices classServices)
+        private readonly TeacherService _teacherService;
+        private readonly SubjectService _subjectService;
+        public MainViewModel(IDialogService dialogService, ClassServices classServices, TeacherService teacherService, SubjectService subjectService)
         {
             _classServices = classServices;
             _dialogService = dialogService;
+            _teacherService = teacherService;
+            _subjectService = subjectService;
         }
         [ObservableProperty]
         private ObservableObject? _currentViewModel;
@@ -25,6 +29,16 @@ namespace SchoolSchedule.Wpf.ViewModels
         public void NavigateToClasses()
         {
             CurrentViewModel = new ClassesViewModel(_classServices ,_dialogService);
+        }
+        [RelayCommand]
+        public void NavigateToTeachers()
+        {
+            CurrentViewModel = new TeachersViewModel(_teacherService, _dialogService);
+        }
+        [RelayCommand]
+        public void NavigateToSubjects()
+        {
+            CurrentViewModel = new SubjectsViewModel(_subjectService, _dialogService);
         }
     }
 }

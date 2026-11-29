@@ -26,6 +26,7 @@ namespace SchoolSchedule.Wpf
             services.AddTransient<ScheduleGeneratorService>();
             services.AddTransient<ScheduleService>();
             services.AddTransient<TeacherService>();
+            services.AddTransient<SubjectService>();
             services.AddTransient<TeacherSubjectService>();
             services.AddTransient<MainViewModel>();
             services.AddTransient<IDialogService,DialogService>();

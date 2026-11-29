@@ -12,6 +12,12 @@
         <DataTemplate DataType="{x:Type vm:ClassesViewModel}">
             <views:ClassesView/>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:TeachersViewModel}">
+            <views:TeachersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SubjectsViewModel}">
+            <views:SubjectsView/>
+        </DataTemplate>
     </Window.Resources>
     <Grid Background="#c7ffe9">
         <Grid.ColumnDefinitions>
@@ -20,6 +26,8 @@
         </Grid.ColumnDefinitions>
         <StackPanel Grid.Column="0" Background="#36cfc7">
             <Button Content="Классы" Command="{Binding NavigateToClassesCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
+            <Button Content="Учителя" Command="{Binding NavigateToTeachersCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
+            <Button Content="Предметы" Command="{Binding NavigateToSubjectsCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
         </StackPanel>
         <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}"/>
     </Grid>

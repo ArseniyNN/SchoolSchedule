@@ -9,6 +9,8 @@ namespace SchoolSchedule.Wpf.Models
         public int Id { get; set; }
         public int ClassId { get; set; }
         public int SudjectId { get; set; }
+        public int? GroupId { get; set; }
+        public string? SubGroupName { get; set; }
         public int HousPerWeek { get; set; }
     }
 }

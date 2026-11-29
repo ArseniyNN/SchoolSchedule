@@ -1,6 +1,7 @@
 ﻿using SchoolSchedule.Wpf.Models;
 using System;
 using System.Collections.Generic;
+using System.DirectoryServices.ActiveDirectory;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text;
@@ -27,6 +28,10 @@ namespace SchoolSchedule.Wpf.Services
         public async Task AddCurriculumItemAsync(CurriculumItemDto curriculumItem)
         {
             await _httpClient.PostAsJsonAsync("api/curriculumItem", curriculumItem);
+        }
+        public async Task AddGroupCurrilicumItemsAsync(List<CurriculumItemDto> currGroup)
+        {
+            await _httpClient.PostAsJsonAsync("api/currilicumItem/batch", currGroup);
         }
         public async Task DeleteCurriculumItemAsync(int id)
         {

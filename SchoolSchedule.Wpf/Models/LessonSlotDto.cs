@@ -8,6 +8,8 @@ namespace SchoolSchedule.Wpf.Models
     public class LessonSlotDto
     {
         public int Id { get; set; }
+        public int? GroupId { get; set; }
+        public string? SubGroupName { get; set; }
         public int? ScheduleId { get; set; }
         public int ClassId { get; set; }
         public int SubjectId { get; set; }

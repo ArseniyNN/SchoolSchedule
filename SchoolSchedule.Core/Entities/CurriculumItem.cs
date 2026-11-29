@@ -8,6 +8,8 @@ namespace SchoolSchedule.Core.Entities
     public class CurriculumItem
     {
         public int Id { get; set; }
+        public int? GroupId { get; set; }
+        public string? SubGroupName { get; set; }
         public int ClassId {  get; set; }
         public Class? Class { get; set; }
         public int SubjectId {  get; set; }

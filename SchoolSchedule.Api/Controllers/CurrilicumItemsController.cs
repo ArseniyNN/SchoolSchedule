@@ -23,7 +23,7 @@ namespace SchoolSchedule.Api.Controllers
         public async Task<IActionResult> GetById(int id)
         {
             var curriculumItem = await _curriculumItemService.GetCurrilicumItemByIdAsync(id);
-            if(curriculumItem != null)
+            if (curriculumItem != null)
             {
                 return Ok(curriculumItem);
             }
@@ -32,16 +32,34 @@ namespace SchoolSchedule.Api.Controllers
                 return NotFound();
             }
         }
-        [HttpPost] 
+        [HttpPost]
         public async Task<IActionResult> Add(CurriculumItem currilicumItem)
         {
-            if(currilicumItem == null)
+            if (currilicumItem == null)
             {
                 return BadRequest();
             }
             else
             {
                 await _curriculumItemService.AddCurriculumItemAsync(currilicumItem);
+                return Ok();
+            }
+        }
+        [HttpPost("batch")]
+        public async Task<IActionResult> AddGroupAsync(List<CurriculumItem> curriculumItems)
+        {
+            if(curriculumItems == null || !curriculumItems.Any())
+            {
+                return BadRequest();
+            }
+            else
+            {
+                int key = Random.Shared.Next(1000, 9999);
+                foreach (var curr in curriculumItems)
+                {
+                    curr.GroupId = key;
+                    await _curriculumItemService.AddCurriculumItemAsync(curr);
+                }
                 return Ok();
             }
         }

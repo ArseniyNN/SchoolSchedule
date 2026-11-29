@@ -11,6 +11,8 @@ namespace SchoolSchedule.Core.Entities
         public int Id {  get; set; }
         public int? ScheduleId {get ; set; }
         public Schedule? Schedule { get; set; }
+        public int? GroupId { get; set; }
+        public string? SubGroupName { get; set; }
         public int ClassId {  get; set; }
         public Class? Class { get; set; }
         public int SubjectId {  get; set; }

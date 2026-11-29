@@ -11,7 +11,9 @@ namespace SchoolSchedule.Wpf.Services
     {
         private readonly Dictionary<Type, Type> _types = new()
        {
-           {typeof(ClassEditViewModel),typeof(ClassEditXaml) }
+                {typeof(ClassEditViewModel),typeof(ClassEditXaml) },
+            { typeof(TeacherEditViewModel),typeof(TeacherEditXaml) },
+            {typeof(SubjectEditViewModel),typeof(SubjectEditXaml) }
        };
         public bool ShowDialog(object viewModel)
         {
