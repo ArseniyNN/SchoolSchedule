@@ -16,7 +16,7 @@
             <views:TeachersView/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:SubjectsViewModel}">
-            <views:SchedulesView/>
+            <views:SubjectsView/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:RoomsViewModel}">
             <views:RoomsView/>

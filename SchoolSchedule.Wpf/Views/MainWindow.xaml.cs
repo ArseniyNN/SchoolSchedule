@@ -19,5 +19,10 @@ namespace SchoolSchedule.Wpf.Views
             InitializeComponent();
             DataContext= viewModel;
         }
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+            Application.Current.Shutdown();
+        }
     }
 }

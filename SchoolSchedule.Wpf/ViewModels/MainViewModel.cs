@@ -6,6 +6,7 @@ using SchoolSchedule.Wpf.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Text;
 
 namespace SchoolSchedule.Wpf.ViewModels
@@ -77,6 +78,7 @@ namespace SchoolSchedule.Wpf.ViewModels
         {
             CurrentViewModel = new SchedulesViewModel(_scheduleService , _dialogService);
         }
+
     }
 }
 
