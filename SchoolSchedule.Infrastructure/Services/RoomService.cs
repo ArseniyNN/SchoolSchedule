@@ -58,7 +58,7 @@ namespace SchoolSchedule.Infrastructure.Services
         }
         public async Task DeleteRoomAsync(int roomId)
         {
-            if(roomId > 0)
+            if(roomId >= 0)
             {
                 await _repository.DeleteAsync(roomId);
             }

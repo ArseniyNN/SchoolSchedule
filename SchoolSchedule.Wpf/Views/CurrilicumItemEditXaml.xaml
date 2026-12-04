@@ -1,0 +1,30 @@
+﻿<Window x:Class="SchoolSchedule.Wpf.Views.CurrilicumItemEditXaml"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SchoolSchedule.Wpf.Views"
+        mc:Ignorable="d"
+        Title="{Binding Title}" Height="300" Width="400"
+        ResizeMode="NoResize">
+    <Grid Background="#36cfc7">
+        <StackPanel Margin="20,0,0,0">
+            <Label Content="Количество часов" FontSize="20" Margin="10,0,0,0"/>
+            <TextBox Text="{Binding HoursPerWeek ,UpdateSourceTrigger=PropertyChanged}" Height="30" Width="350" FontSize="20" />
+            <Label Content="Класс" FontSize="20" Margin="10,0,0,0"/>
+            <ComboBox  ItemsSource="{Binding Classes}"
+                DisplayMemberPath="Name"
+                SelectedItem="{Binding SelectedClass}"
+                Height="30" Width="350" FontSize="20"/>
+            <Label Content="Урок" FontSize="20" Margin="10,0,0,0"/>
+            <ComboBox  ItemsSource="{Binding Subjects}"
+                DisplayMemberPath="Name"
+                SelectedItem="{Binding SelectedSubject}"
+                Height="30" Width="350" FontSize="20"/>
+            <StackPanel Orientation="Horizontal" Margin="175 ,20 ,0,0">
+                <Button Content="Отмена" Command="{Binding CancelCommand}" Height="30" Width="90" FontSize="20" Background="#b3ffe0" Margin="10 ,0,10,0" IsCancel="True"/>
+                <Button Content="Ок" Command="{Binding OkCommand}" Height="30" Width="65" FontSize="20" Background="#b3ffe0" Margin="10 ,0,10,0" IsDefault="True"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

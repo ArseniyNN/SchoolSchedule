@@ -13,7 +13,12 @@ namespace SchoolSchedule.Wpf.Services
        {
                 {typeof(ClassEditViewModel),typeof(ClassEditXaml) },
             { typeof(TeacherEditViewModel),typeof(TeacherEditXaml) },
-            {typeof(SubjectEditViewModel),typeof(SubjectEditXaml) }
+            {typeof(SubjectEditViewModel),typeof(SubjectEditXaml) },
+            {typeof(RoomEditViewModel), typeof(RoomEditXaml) },
+            {typeof(CurrilicumItemEditViewModel) ,typeof(CurrilicumItemEditXaml) },
+            {typeof(CurrilicumGroupEditViewModel),typeof(CurrilicumGroupEditXaml) },
+            {typeof(TeacherSubjectEditViewModel), typeof(SubjectTeacherEditXaml) },
+            {typeof(ScheduleEditViewModel), typeof(ScheduleEditXaml) }
        };
         public bool ShowDialog(object viewModel)
         {

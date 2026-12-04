@@ -11,6 +11,7 @@ namespace SchoolSchedule.Core.Interfaces
         Task<Schedule?> GetScheduleByIdAsync(int id);
         Task DeleteScheduleAsync(int  scheduleId);
         Task AddScheduleAsync(Schedule schedule);
+        Task UpdateScheduleAsync(Schedule schedule);
 
     }
 }

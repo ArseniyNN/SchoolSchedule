@@ -47,7 +47,7 @@ namespace SchoolSchedule.Infrastructure.Services
 
         public async Task DeleteSubjectAsync(int id)
         {
-            if (id > 0)
+            if (id >= 0)
             {
                 await _repository.DeleteAsync(id);
             }

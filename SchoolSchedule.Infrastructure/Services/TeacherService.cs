@@ -74,7 +74,7 @@ namespace SchoolSchedule.Infrastructure.Services
         }
         public async Task DeleteTeacherAsync(int teacherId)
         {
-            if(teacherId > 0)
+            if(teacherId >= 0)
             {
                 await _teacherRepository.DeleteAsync(teacherId);
             }

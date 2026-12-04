@@ -17,7 +17,7 @@
                 SelectedValuePath="Type"
                 SelectedValue="{Binding RequredRoomType}"
                 Height="30" Width="350" FontSize="20"/>
-            <StackPanel Orientation="Horizontal" Margin="177 ,20 ,0,0">
+            <StackPanel Orientation="Horizontal" Margin="175 ,20 ,0,0">
                 <Button Content="Отмена" Command="{Binding CancelCommand}" Height="30" Width="90" FontSize="20" Background="#b3ffe0" Margin="10 ,0,10,0" IsCancel="True"/>
                 <Button Content="Ок" Command="{Binding OkCommand}" Height="30" Width="65" FontSize="20" Background="#b3ffe0" Margin="10 ,0,10,0" IsDefault="True"/>
             </StackPanel>

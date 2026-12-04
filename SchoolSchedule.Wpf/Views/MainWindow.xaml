@@ -16,7 +16,22 @@
             <views:TeachersView/>
         </DataTemplate>
         <DataTemplate DataType="{x:Type vm:SubjectsViewModel}">
-            <views:SubjectsView/>
+            <views:SchedulesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RoomsViewModel}">
+            <views:RoomsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CurrilicumItemsViewModel}">
+            <views:CurrilicumItemsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GenerateViewModel}">
+            <views:GenerateView/>
+        </DataTemplate>
+        <DataTemplate DataType ="{x:Type vm:TeacherSubjectsViewModel}">
+            <views:TeacherSubjectsView/>
+        </DataTemplate>
+        <DataTemplate DataType ="{x:Type vm:SchedulesViewModel}">
+            <views:SchedulesView/>
         </DataTemplate>
     </Window.Resources>
     <Grid Background="#c7ffe9">
@@ -28,6 +43,11 @@
             <Button Content="Классы" Command="{Binding NavigateToClassesCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
             <Button Content="Учителя" Command="{Binding NavigateToTeachersCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
             <Button Content="Предметы" Command="{Binding NavigateToSubjectsCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
+            <Button Content="Кабинеты" Command="{Binding NavigateToRoomsCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
+            <Button Content="Занятость" Command="{Binding NavigateToTeacherSubjectsCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
+            <Button Content="Учебный план" Command="{Binding NavigateToCurrilicumItemsCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
+            <Button Content="Генерация" Command="{Binding NavigateToGenerateCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
+            <Button Content="Расписания" Command="{Binding NavigateToSchedulesCommand}" Background="#b3ffe0" Width="130" Margin="10,10,10,10"/>
         </StackPanel>
         <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}"/>
     </Grid>

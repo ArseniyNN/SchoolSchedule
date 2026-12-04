@@ -14,7 +14,7 @@ namespace SchoolSchedule.Wpf.Services
         {
             _httpClient = httpClient;
         }
-        public async Task<List<TeacherSubjectDto>> GetAllTeacherSubjectAsync()
+        public async Task<List<TeacherSubjectDto>> GetAllTeacherSubjectsAsync()
         {
             var teacherSubjests = await _httpClient.GetFromJsonAsync<List<TeacherSubjectDto>>("api/teacherSubjects");
             return teacherSubjests ?? new List<TeacherSubjectDto>();

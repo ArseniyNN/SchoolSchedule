@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SchoolSchedule.Wpf.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -13,9 +14,6 @@ using System.Windows.Shapes;
 
 namespace SchoolSchedule.Wpf.Views
 {
-    /// <summary>
-    /// Логика взаимодействия для SubjectsView.xaml
-    /// </summary>
     public partial class SubjectsView : UserControl
     {
         public SubjectsView()

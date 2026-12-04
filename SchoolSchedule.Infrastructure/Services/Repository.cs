@@ -28,7 +28,7 @@ namespace SchoolSchedule.Infrastructure.Services
             {
                 return null;
             }
-            return entity;
+            return entity; 
         }
 
         public async Task AddAsync(T entity)

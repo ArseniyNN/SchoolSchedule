@@ -16,8 +16,32 @@ namespace SchoolSchedule.Api.Controllers
         [HttpGet("generate")]
         public async Task<IActionResult> Generate()
         {
-            var schedule = await _scheduleGenerator.GenerateLessonSlotsAsync();
-            return Ok(schedule);
+            try
+            {
+
+                var schedule = await _scheduleGenerator.GenerateLessonSlotsAsync();
+                var result = schedule.Select(slot => new
+                {
+                    slot.Id,
+                    slot.GroupId,
+                    slot.SubGroupName,
+                    slot.ClassId,
+                    ClassName = slot.Class?.Name ?? "",
+                    slot.SubjectId,
+                    SubjectName = slot.Subject?.Name ?? "",
+                    slot.TeacherId,
+                    TeacherName = slot.Teacher?.Name ?? "",
+                    slot.RoomId,
+                    RoomNumber = slot.Room?.Number ?? 0,
+                    slot.LessonNumber,
+                    slot.DayWeek
+                });
+                return Ok(result);
+            }
+            catch(InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
     }
 }

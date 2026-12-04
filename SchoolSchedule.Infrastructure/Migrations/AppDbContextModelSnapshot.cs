@@ -51,8 +51,14 @@ namespace SchoolSchedule.Infrastructure.Migrations
                     b.Property<int>("ClassId")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("GroupId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("HoursPerWeek")
                         .HasColumnType("integer");
+
+                    b.Property<string>("SubGroupName")
+                        .HasColumnType("text");
 
                     b.Property<int>("SubjectId")
                         .HasColumnType("integer");
@@ -80,6 +86,9 @@ namespace SchoolSchedule.Infrastructure.Migrations
                     b.Property<int>("DayWeek")
                         .HasColumnType("integer");
 
+                    b.Property<int?>("GroupId")
+                        .HasColumnType("integer");
+
                     b.Property<int>("LessonNumber")
                         .HasColumnType("integer");
 
@@ -88,6 +97,9 @@ namespace SchoolSchedule.Infrastructure.Migrations
 
                     b.Property<int?>("ScheduleId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("SubGroupName")
+                        .HasColumnType("text");
 
                     b.Property<int>("SubjectId")
                         .HasColumnType("integer");

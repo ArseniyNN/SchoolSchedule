@@ -32,7 +32,8 @@ namespace SchoolSchedule.Infrastructure.Services
 
         public async Task<IEnumerable<CurriculumItem>> GetAllCurrilicumItemsAsync()
         {
-            var curilicumItem = await _repository.GetAllAsync();
+            var curilicumItem = await _context.CurriculumItems.Include(c =>c.Class).Include(s =>s.Subject).ToListAsync();
+
             return curilicumItem;
         }
 
@@ -75,7 +76,7 @@ namespace SchoolSchedule.Infrastructure.Services
         }
         public async Task DeleteCurriculumItemAsync(int id)
         {
-            if(id > 0)
+            if(id >= 0)
             {
                 await _repository.DeleteAsync(id);
             }

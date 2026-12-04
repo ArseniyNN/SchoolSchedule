@@ -16,12 +16,24 @@ namespace SchoolSchedule.Wpf.ViewModels
         private readonly ClassServices _classServices;
         private readonly TeacherService _teacherService;
         private readonly SubjectService _subjectService;
-        public MainViewModel(IDialogService dialogService, ClassServices classServices, TeacherService teacherService, SubjectService subjectService)
+        private readonly RoomService _roomService;
+        private readonly CurriculumItemService _curriculumItemService;
+        private readonly TeacherSubjectService _teacherSubjectService;
+        private readonly ScheduleGeneratorService _scheduleGeneratorService;
+        private readonly ScheduleService _scheduleService;
+        public MainViewModel(IDialogService dialogService, ClassServices classServices, TeacherService teacherService,
+            SubjectService subjectService, RoomService roomService, CurriculumItemService curriculumItemService,
+            ScheduleGeneratorService scheduleGeneratorService, TeacherSubjectService teacherSubjectService, ScheduleService scheduleService)
         {
             _classServices = classServices;
             _dialogService = dialogService;
             _teacherService = teacherService;
             _subjectService = subjectService;
+            _roomService = roomService;
+            _curriculumItemService = curriculumItemService;
+            _scheduleGeneratorService = scheduleGeneratorService;
+            _teacherSubjectService = teacherSubjectService;
+            _scheduleService = scheduleService;
         }
         [ObservableProperty]
         private ObservableObject? _currentViewModel;
@@ -40,5 +52,31 @@ namespace SchoolSchedule.Wpf.ViewModels
         {
             CurrentViewModel = new SubjectsViewModel(_subjectService, _dialogService);
         }
+        [RelayCommand]
+        public void NavigateToRooms()
+        {
+            CurrentViewModel = new RoomsViewModel(_roomService, _dialogService);
+        }
+        [RelayCommand]
+        public void NavigateToCurrilicumItems()
+        {
+            CurrentViewModel = new CurrilicumItemsViewModel(_curriculumItemService, _dialogService ,_classServices , _subjectService);
+        }
+        [RelayCommand]
+        public void NavigateToGenerate()
+        {
+            CurrentViewModel = new GenerateViewModel(_scheduleGeneratorService , _scheduleService);
+        }
+        [RelayCommand]
+        public void NavigateToTeacherSubjects()
+        {
+            CurrentViewModel = new TeacherSubjectsViewModel(_teacherSubjectService , _dialogService, _teacherService,_subjectService);
+        }
+        [RelayCommand]
+        public void NavigateToSchedules()
+        {
+            CurrentViewModel = new SchedulesViewModel(_scheduleService , _dialogService);
+        }
     }
 }
+

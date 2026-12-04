@@ -33,5 +33,9 @@ namespace SchoolSchedule.Wpf.Services
         {
             await _httpClient.DeleteAsync($"api/schedules/{id}");
         }
+        public async Task UpdateScheduleAsync(ScheduleDto schedule)
+        {
+            await _httpClient.PutAsJsonAsync("api/Schedules", schedule);
+        }
     }
 }

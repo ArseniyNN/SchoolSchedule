@@ -9,7 +9,8 @@ namespace SchoolSchedule.Wpf.Models
     {
         public int Id { get; set; }
         public string Name { get; set; } = "";
-        public DateTime Created { get; set; }
-        public ICollection<LessonSlot>? LessonSlots { get; set; }
+        public DateTime CreatedAt { get; set; } 
+        public ICollection<LessonSlotDto>? LessonSlots { get; set; }
+
     }
 }

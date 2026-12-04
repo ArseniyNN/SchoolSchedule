@@ -16,7 +16,13 @@ namespace SchoolSchedule.Wpf.Services
         }
         public async Task<List<LessonSlotDto>> GetScheduleGenerateAsync()
         {
-            var schceduleGenerate = await _httpClient.GetFromJsonAsync<List<LessonSlotDto>>("api/schedulesGenerator/generate");
+            var response = await _httpClient.GetAsync("api/schedulesGenerator/generate");
+            if (!response.IsSuccessStatusCode)
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                throw new InvalidOperationException(error);
+            }
+            var schceduleGenerate = await response.Content.ReadFromJsonAsync<List<LessonSlotDto>>();
             return schceduleGenerate ?? new List<LessonSlotDto>();
         }
     }

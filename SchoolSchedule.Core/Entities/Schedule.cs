@@ -13,7 +13,7 @@ namespace SchoolSchedule.Core.Entities
         [MaxLength(30, ErrorMessage = "Максимум 30 символов")]
         [Display(Name = "Название расписания")]
         public string Name { get; set; } = "";
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public ICollection<LessonSlot>? LessonSlots {  get; set; }
     }
 }

@@ -1,5 +1,7 @@
-﻿using SchoolSchedule.Core.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using SchoolSchedule.Core.Entities;
 using SchoolSchedule.Core.Interfaces;
+using SchoolSchedule.Infrastructure.Data;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,8 +11,10 @@ namespace SchoolSchedule.Infrastructure.Services
     public class ScheduleService : IScheduleService
     {
         private readonly IRepository<Schedule> _repository;
-        public ScheduleService(IRepository<Schedule> repository)
+        private readonly AppDbContext _shedules;
+        public ScheduleService(IRepository<Schedule> repository , AppDbContext shedules)
         {
+            _shedules = shedules;
             _repository = repository;
         }
 
@@ -24,8 +28,10 @@ namespace SchoolSchedule.Infrastructure.Services
         {
             if (scheduleId > 0)
             {
-                var scedule = await _repository.GetByIdAsync(scheduleId);
-                return scedule;
+                var schedule = await _shedules.Schedules.Include(s =>s.LessonSlots).ThenInclude(ls => ls.Class).Include(s =>s.LessonSlots)
+                    .ThenInclude(ls =>ls.Subject).Include(s=>s.LessonSlots).ThenInclude(ls =>ls.Teacher).Include(s=>s.LessonSlots).
+                    ThenInclude(ls=>ls.Room).FirstOrDefaultAsync(sh => sh.Id == scheduleId);
+                return schedule;
             }
             else
             {
@@ -34,7 +40,7 @@ namespace SchoolSchedule.Infrastructure.Services
         }
         public async Task DeleteScheduleAsync(int scheduleId)
         {
-            if(scheduleId > 0)
+            if(scheduleId >= 0)
             {
                 await _repository.DeleteAsync(scheduleId);
             }
@@ -43,7 +49,15 @@ namespace SchoolSchedule.Infrastructure.Services
         {
             if( schedule != null)
             {
+                schedule.CreatedAt = DateTime.SpecifyKind(DateTime.UtcNow ,DateTimeKind.Utc);
                 await _repository.AddAsync(schedule);
+            }
+        }
+        public async Task UpdateScheduleAsync(Schedule schedule)
+        {
+            if(schedule != null)
+            {
+                await _repository.UpdateAsync(schedule);
             }
         }
 

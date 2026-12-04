@@ -17,7 +17,18 @@ namespace SchoolSchedule.Api.Controllers
         public async Task<IActionResult> GetAll()
         {
             var currilicumItems = await _curriculumItemService.GetAllCurrilicumItemsAsync();
-            return Ok(currilicumItems);
+            var result = currilicumItems.Select(item => new
+            {
+                item.Id,
+                item.ClassId,
+                ClassName=item.Class?.Name ?? "не указан",
+                item.SubjectId,
+                SubjectName = item.Subject?.Name ?? "не указан" ,
+                item.GroupId,
+                item.SubGroupName,
+                item.HoursPerWeek
+            });
+            return Ok(result);
         }
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
